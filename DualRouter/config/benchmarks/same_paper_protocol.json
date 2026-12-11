@@ -1,0 +1,522 @@
+{
+  "schema_version": 2,
+  "paper": {
+    "arxiv": "2602.01990v3",
+    "date": "2026-08-26"
+  },
+  "sources": {
+    "author_code": {
+      "repository": "LAMDA-CL/Prism",
+      "revision": "9aae98417b548f685b34b7ee02d0e75d9d678837"
+    },
+    "coin": {
+      "repository": "Zacks-Chen/CoIN",
+      "revision": "f59b18cb12d3b237eee1b6a9235a97eae555bc72"
+    },
+    "ucit": {
+      "repository": "HaiyangGuo/UCIT",
+      "revision": "c28c148ebdc4e1fc068d193f29f5b310aa65ca23"
+    },
+    "textvqa_annotation_url": "https://dl.fbaipublicfiles.com/textvqa/data/TextVQA_0.5.1_val.json"
+  },
+  "tasks": {
+    "coin": [
+      {
+        "name": "ScienceQA",
+        "metric": "accuracy_all_questions",
+        "train_data_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/ScienceQA/train.json",
+        "test_data_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/ScienceQA/test.json",
+        "eval_annotation_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/ScienceQA"
+      },
+      {
+        "name": "TextVQA",
+        "metric": "official_10_answer_vqa",
+        "train_data_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/TextVQA/train.json",
+        "test_data_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/TextVQA/val.json",
+        "eval_annotation_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/TextVQA/TextVQA_0.5.1_val.json"
+      },
+      {
+        "name": "ImageNet",
+        "metric": "case_sensitive_bidirectional_substring",
+        "train_data_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/ImageNet/train.json",
+        "test_data_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/ImageNet/test.json"
+      },
+      {
+        "name": "GQA",
+        "metric": "gqa_testdev_balanced_accuracy",
+        "train_data_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/GQA/train.json",
+        "test_data_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/GQA/test.json",
+        "eval_annotation_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/GQA"
+      },
+      {
+        "name": "VizWiz",
+        "metric": "uppercase_exact_match",
+        "train_data_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/VizWiz/train.json",
+        "test_data_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/VizWiz/val.json",
+        "eval_annotation_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/VizWiz/val.json"
+      },
+      {
+        "name": "Grounding",
+        "metric": "bbox_iou_greater_than_0.5",
+        "train_data_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/Grounding/train.json",
+        "test_data_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/Grounding/test.json"
+      },
+      {
+        "name": "VQAv2",
+        "metric": "uppercase_exact_match",
+        "train_data_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/VQAv2/train.json",
+        "test_data_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/VQAv2/val.json",
+        "eval_annotation_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/VQAv2/val.json"
+      },
+      {
+        "name": "OCRVQA",
+        "metric": "lowercase_exact_match_skip_unanswerable",
+        "train_data_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/OCRVQA/train.json",
+        "test_data_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/OCRVQA/test.json",
+        "eval_annotation_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/OCRVQA/test.json"
+      }
+    ],
+    "ucit": [
+      {
+        "name": "ImageNet-R",
+        "metric": "uppercase_exact_match",
+        "train_data_path": "assets/data/ucit/instructions/ImageNet-R/train.json",
+        "test_data_path": "assets/data/ucit/instructions/ImageNet-R/test_3000.json",
+        "eval_annotation_path": "assets/data/ucit/instructions/ImageNet-R/test_3000.json"
+      },
+      {
+        "name": "ArxivQA",
+        "metric": "uppercase_exact_match",
+        "train_data_path": "assets/data/ucit/instructions/ArxivQA/train_4w.json",
+        "test_data_path": "assets/data/ucit/instructions/ArxivQA/test_3000.json",
+        "eval_annotation_path": "assets/data/ucit/instructions/ArxivQA/test_3000.json"
+      },
+      {
+        "name": "Vizcap",
+        "metric": "coco_seven_metric_average",
+        "train_data_path": "assets/data/ucit/instructions/VizWiz/train.json",
+        "test_data_path": "assets/data/ucit/instructions/VizWiz/test_3000.json",
+        "eval_annotation_path": "assets/data/ucit/instructions/VizWiz/val_coco_type_3000.json"
+      },
+      {
+        "name": "IconQA",
+        "metric": "uppercase_exact_match",
+        "train_data_path": "assets/data/ucit/instructions/IconQA/train.json",
+        "test_data_path": "assets/data/ucit/instructions/IconQA/test_3000.json",
+        "eval_annotation_path": "assets/data/ucit/instructions/IconQA/test_3000.json"
+      },
+      {
+        "name": "CLEVR",
+        "metric": "uppercase_exact_match",
+        "train_data_path": "assets/data/ucit/instructions/CLEVR-Math/train_4w.json",
+        "test_data_path": "assets/data/ucit/instructions/CLEVR-Math/test_3000.json",
+        "eval_annotation_path": "assets/data/ucit/instructions/CLEVR-Math/test_3000.json"
+      },
+      {
+        "name": "Flickr30k",
+        "metric": "coco_seven_metric_average",
+        "train_data_path": "assets/data/ucit/instructions/Flickr30k/train_brief_4w.json",
+        "test_data_path": "assets/data/ucit/instructions/Flickr30k/test_3000.json",
+        "eval_annotation_path": "assets/data/ucit/instructions/Flickr30k/val_coco_type_3000.json"
+      }
+    ]
+  },
+  "files": [
+    {
+      "benchmark": "coin",
+      "task": "ScienceQA",
+      "task_index": 0,
+      "role": "train",
+      "local_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/ScienceQA/train.json",
+      "source_path": "Instructions_Original/ScienceQA/train.json",
+      "algorithm": "git_blob_sha1",
+      "expected_digest": "1ac76cdb07d8edd453ce006a2534bfa66ad687a7",
+      "expected_examples": 12726
+    },
+    {
+      "benchmark": "coin",
+      "task": "ScienceQA",
+      "task_index": 0,
+      "role": "test",
+      "local_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/ScienceQA/test.json",
+      "source_path": "Instructions_Original/ScienceQA/test.json",
+      "algorithm": "git_blob_sha1",
+      "expected_digest": "f7222554b4a47f229a7fff0f36aeadfe4f81e11c",
+      "expected_examples": 4241
+    },
+    {
+      "benchmark": "coin",
+      "task": "TextVQA",
+      "task_index": 1,
+      "role": "train",
+      "local_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/TextVQA/train.json",
+      "source_path": "Instructions_Original/TextVQA/train.json",
+      "algorithm": "sha256",
+      "expected_digest": "f66b18eac145d7fda2609ecf48a714137239dae2c965adc1fcff3b7707e61479",
+      "expected_examples": 34602
+    },
+    {
+      "benchmark": "coin",
+      "task": "TextVQA",
+      "task_index": 1,
+      "role": "test",
+      "local_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/TextVQA/val.json",
+      "source_path": "Instructions_Original/TextVQA/val.json",
+      "algorithm": "git_blob_sha1",
+      "expected_digest": "09e5760728f5b345eef1dce887081762029cf606",
+      "expected_examples": 5000
+    },
+    {
+      "benchmark": "coin",
+      "task": "TextVQA",
+      "task_index": 1,
+      "role": "annotation",
+      "local_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/TextVQA/TextVQA_0.5.1_val.json",
+      "source_path": "https://dl.fbaipublicfiles.com/textvqa/data/TextVQA_0.5.1_val.json",
+      "algorithm": "sha256",
+      "expected_digest": "4ceb5aadc1a41719d0a3e4dfdf06838bcfee1db569a9a65ee67d31c99893081d",
+      "expected_examples": 5000
+    },
+    {
+      "benchmark": "coin",
+      "task": "ImageNet",
+      "task_index": 2,
+      "role": "train",
+      "local_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/ImageNet/train.json",
+      "source_path": "Instructions_Original/ImageNet/train.json",
+      "algorithm": "sha256",
+      "expected_digest": "bdf3cb8b76a39c7534f49a839327201be42667a832521015b83e874a0ff413d5",
+      "expected_examples": 129833
+    },
+    {
+      "benchmark": "coin",
+      "task": "ImageNet",
+      "task_index": 2,
+      "role": "test",
+      "local_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/ImageNet/test.json",
+      "source_path": "Instructions_Original/ImageNet/test.json",
+      "algorithm": "git_blob_sha1",
+      "expected_digest": "db9e26e7fe04999ffa45087784ebe39b612153ca",
+      "expected_examples": 5050
+    },
+    {
+      "benchmark": "coin",
+      "task": "GQA",
+      "task_index": 3,
+      "role": "train",
+      "local_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/GQA/train.json",
+      "source_path": "Instructions_Original/GQA/train.json",
+      "algorithm": "sha256",
+      "expected_digest": "96b3880f02d7cfa6820575acebc9debb28817b0ad31e34878b00ec691d8dfb7c",
+      "expected_examples": 72140
+    },
+    {
+      "benchmark": "coin",
+      "task": "GQA",
+      "task_index": 3,
+      "role": "test",
+      "local_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/GQA/test.json",
+      "source_path": "Instructions_Original/GQA/test.json",
+      "algorithm": "git_blob_sha1",
+      "expected_digest": "4729daee8a7ddb297f10ff186aa8e56c66858c37",
+      "expected_examples": 12578
+    },
+    {
+      "benchmark": "coin",
+      "task": "VizWiz",
+      "task_index": 4,
+      "role": "train",
+      "local_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/VizWiz/train.json",
+      "source_path": "Instructions_Original/VizWiz/train.json",
+      "algorithm": "git_blob_sha1",
+      "expected_digest": "3246f653fa2be825a430e3368df064a68c1ee0eb",
+      "expected_examples": 20523
+    },
+    {
+      "benchmark": "coin",
+      "task": "VizWiz",
+      "task_index": 4,
+      "role": "test",
+      "local_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/VizWiz/val.json",
+      "source_path": "Instructions_Original/VizWiz/val.json",
+      "algorithm": "git_blob_sha1",
+      "expected_digest": "1ca432cfb244ae4b14c100b757cc031747654bbe",
+      "expected_examples": 4319,
+      "accepted_derivation": {
+        "transformation": "Remove one duplicate .jpg suffix from the image field of all 4319 records; no other content changes.",
+        "source_modified_image_fields": 4319,
+        "expected_semantic_sha256": "e9f2a9097d9193a79036217555325e3482fb6abc05c9f725e18563461d549fe8",
+        "canonical_encoding": "UTF-8 JSON, ensure_ascii=False, sort_keys=True, separators=(comma,colon); record order retained"
+      }
+    },
+    {
+      "benchmark": "coin",
+      "task": "Grounding",
+      "task_index": 5,
+      "role": "train",
+      "local_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/Grounding/train.json",
+      "source_path": "Instructions_Original/Grounding/train.json",
+      "algorithm": "sha256",
+      "expected_digest": "afb7656bb12d1f7cb5280325d6574db5d46bdb157be23bd967bbb09dea81e9de",
+      "expected_examples": 55885
+    },
+    {
+      "benchmark": "coin",
+      "task": "Grounding",
+      "task_index": 5,
+      "role": "test",
+      "local_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/Grounding/test.json",
+      "source_path": "Instructions_Original/Grounding/test.json",
+      "algorithm": "sha256",
+      "expected_digest": "db56ee97c3857fbe27944d91de5add77c4c82d8b3a0b6e0ffa08e61e35742201",
+      "expected_examples": 30969
+    },
+    {
+      "benchmark": "coin",
+      "task": "VQAv2",
+      "task_index": 6,
+      "role": "train",
+      "local_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/VQAv2/train.json",
+      "source_path": "Instructions_Original/VQAv2/train.json",
+      "algorithm": "sha256",
+      "expected_digest": "956800c0e302cb35cf6d20e6546e16b503b8af49ffd2ecda6d363bcc42c13099",
+      "expected_examples": 82783
+    },
+    {
+      "benchmark": "coin",
+      "task": "VQAv2",
+      "task_index": 6,
+      "role": "test",
+      "local_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/VQAv2/val.json",
+      "source_path": "Instructions_Original/VQAv2/val.json",
+      "algorithm": "sha256",
+      "expected_digest": "dfce515643cd7b64e09562e3e264b032c013b042002895433f0bb2218dcf5dab",
+      "expected_examples": 214354
+    },
+    {
+      "benchmark": "coin",
+      "task": "OCRVQA",
+      "task_index": 7,
+      "role": "train",
+      "local_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/OCRVQA/train.json",
+      "source_path": "Instructions_Original/OCRVQA/train.json",
+      "algorithm": "sha256",
+      "expected_digest": "8417b217f2949c4e772e6741d8e076e5d66d3db0c995fa69271228b45d8a5af5",
+      "expected_examples": 165348
+    },
+    {
+      "benchmark": "coin",
+      "task": "OCRVQA",
+      "task_index": 7,
+      "role": "test",
+      "local_path": "coin_data/MCIT/instructions/Instructions_Original_0.1/OCRVQA/test.json",
+      "source_path": "Instructions_Original/OCRVQA/test.json",
+      "algorithm": "sha256",
+      "expected_digest": "439270bc20dc22279b2ce2876e0ecc3bc5321a21683227b9cfd78a8c63e7e42b",
+      "expected_examples": 99926
+    },
+    {
+      "benchmark": "ucit",
+      "task": "ImageNet-R",
+      "task_index": 0,
+      "role": "train",
+      "local_path": "assets/data/ucit/instructions/ImageNet-R/train.json",
+      "source_path": "UCIT/ImageNet-R/train.json",
+      "algorithm": "git_blob_sha1",
+      "expected_digest": "c7eac8f8adfbf5867c5c4d3fffccb70acf2d363b",
+      "expected_examples": 23998
+    },
+    {
+      "benchmark": "ucit",
+      "task": "ImageNet-R",
+      "task_index": 0,
+      "role": "test",
+      "local_path": "assets/data/ucit/instructions/ImageNet-R/test_3000.json",
+      "source_path": "UCIT/ImageNet-R/test_3000.json",
+      "algorithm": "git_blob_sha1",
+      "expected_digest": "46d4787be47c0812ce95f90dde3f4a19d0aea83a",
+      "expected_examples": 3000
+    },
+    {
+      "benchmark": "ucit",
+      "task": "ArxivQA",
+      "task_index": 1,
+      "role": "train",
+      "local_path": "assets/data/ucit/instructions/ArxivQA/train_4w.json",
+      "source_path": "UCIT/ArxivQA/train_4w.json",
+      "algorithm": "sha256",
+      "expected_digest": "d6073a9150608bb3a650d88c346eebb93d2fd5f3fb2bade569b4f64117fa0f98",
+      "expected_examples": 40000
+    },
+    {
+      "benchmark": "ucit",
+      "task": "ArxivQA",
+      "task_index": 1,
+      "role": "test",
+      "local_path": "assets/data/ucit/instructions/ArxivQA/test_3000.json",
+      "source_path": "UCIT/ArxivQA/test_3000.json",
+      "algorithm": "git_blob_sha1",
+      "expected_digest": "45e7e42c5d2044c7672df993dc16ffa0583d2c4a",
+      "expected_examples": 3000
+    },
+    {
+      "benchmark": "ucit",
+      "task": "Vizcap",
+      "task_index": 2,
+      "role": "train",
+      "local_path": "assets/data/ucit/instructions/VizWiz/train.json",
+      "source_path": "UCIT/VizWiz.zip::VizWiz/train.json",
+      "algorithm": "sha256",
+      "expected_digest": "d0b97411bbe6b4b9006bd38d82c652a9d94d5d087a12da861e4ba398b6347078",
+      "expected_examples": 40000
+    },
+    {
+      "benchmark": "ucit",
+      "task": "Vizcap",
+      "task_index": 2,
+      "role": "test",
+      "local_path": "assets/data/ucit/instructions/VizWiz/test_3000.json",
+      "source_path": "UCIT/VizWiz.zip::VizWiz/test_3000.json",
+      "algorithm": "sha256",
+      "expected_digest": "d7db5d9b0e298c24180f9a2b81b4c7ca76d8e935f2bbd6f37868040517ab7bfd",
+      "expected_examples": 3000
+    },
+    {
+      "benchmark": "ucit",
+      "task": "Vizcap",
+      "task_index": 2,
+      "role": "annotation",
+      "local_path": "assets/data/ucit/instructions/VizWiz/val_coco_type_3000.json",
+      "source_path": "UCIT/VizWiz.zip::VizWiz/val_coco_type_3000.json",
+      "algorithm": "sha256",
+      "expected_digest": "0597fe8b5d29a7815f77a72d096edb0839accc6548c99a5ab8d0a27a3e402191",
+      "expected_examples": 3000
+    },
+    {
+      "benchmark": "ucit",
+      "task": "IconQA",
+      "task_index": 3,
+      "role": "train",
+      "local_path": "assets/data/ucit/instructions/IconQA/train.json",
+      "source_path": "UCIT/IconQA/train.json",
+      "algorithm": "sha256",
+      "expected_digest": "65b3df433ec76f44287809cd9554f77ff78106f7962e9211472dbc96d0266bb4",
+      "expected_examples": 29859
+    },
+    {
+      "benchmark": "ucit",
+      "task": "IconQA",
+      "task_index": 3,
+      "role": "test",
+      "local_path": "assets/data/ucit/instructions/IconQA/test_3000.json",
+      "source_path": "UCIT/IconQA/test_3000.json",
+      "algorithm": "git_blob_sha1",
+      "expected_digest": "04dc47b7dc4d3fb108e7d22230875f0e7ac9f0c0",
+      "expected_examples": 3000
+    },
+    {
+      "benchmark": "ucit",
+      "task": "CLEVR",
+      "task_index": 4,
+      "role": "train",
+      "local_path": "assets/data/ucit/instructions/CLEVR-Math/train_4w.json",
+      "source_path": "UCIT/CLEVR-Math/train_4w.json",
+      "algorithm": "sha256",
+      "expected_digest": "085cc2ee1a1257502e5b13b698fbc9aa2d05baaabc6f56218f0fb9253eb1ca47",
+      "expected_examples": 40000
+    },
+    {
+      "benchmark": "ucit",
+      "task": "CLEVR",
+      "task_index": 4,
+      "role": "test",
+      "local_path": "assets/data/ucit/instructions/CLEVR-Math/test_3000.json",
+      "source_path": "UCIT/CLEVR-Math/test_3000.json",
+      "algorithm": "git_blob_sha1",
+      "expected_digest": "fd4bc1f0fa717a386b248d464ebc39f5f73ad5dc",
+      "expected_examples": 3000
+    },
+    {
+      "benchmark": "ucit",
+      "task": "Flickr30k",
+      "task_index": 5,
+      "role": "train",
+      "local_path": "assets/data/ucit/instructions/Flickr30k/train_brief_4w.json",
+      "source_path": "UCIT/Flickr30k/train_brief_4w.json",
+      "algorithm": "sha256",
+      "expected_digest": "38534b7790934ad49b6e868c4798688d44863ffb2a5611e2db1d932744b69756",
+      "expected_examples": 40000
+    },
+    {
+      "benchmark": "ucit",
+      "task": "Flickr30k",
+      "task_index": 5,
+      "role": "test",
+      "local_path": "assets/data/ucit/instructions/Flickr30k/test_3000.json",
+      "source_path": "UCIT/Flickr30k/test_3000.json",
+      "algorithm": "git_blob_sha1",
+      "expected_digest": "5ff4f9e5bf01a6af6bd0cdebd7106d52e4f30499",
+      "expected_examples": 3000
+    },
+    {
+      "benchmark": "ucit",
+      "task": "Flickr30k",
+      "task_index": 5,
+      "role": "annotation",
+      "local_path": "assets/data/ucit/instructions/Flickr30k/val_coco_type_3000.json",
+      "source_path": "UCIT/Flickr30k/val_coco_type_3000.json",
+      "algorithm": "git_blob_sha1",
+      "expected_digest": "9069e7097887d6f4f677a0489eed1e1aceecef83",
+      "expected_examples": 3000
+    }
+  ],
+  "reference_scientific_functions": [
+    {
+      "path": "backbone/shared/eval/eval_unified.py",
+      "function": "evaluate_vqav2",
+      "reference_ast_sha256": "feb2e18269a0efedbcfc6f09f66a26811889297ab72c0fb07980adeddb7591f3"
+    },
+    {
+      "path": "backbone/shared/eval/eval_unified.py",
+      "function": "evaluate_vizwiz",
+      "reference_ast_sha256": "67b3ab2b67a6fd23bf4d7df569a3203c45c79111e4cc638c2d2048bc83aa82c8"
+    },
+    {
+      "path": "backbone/shared/eval/eval_unified.py",
+      "function": "evaluate_ocrvqa",
+      "reference_ast_sha256": "430aac5ce9ad1566ec65a3ee143dbbccaf18f1d38643899e6682a7b2de30e4dc"
+    },
+    {
+      "path": "backbone/shared/eval/eval_unified.py",
+      "function": "evaluate_imagenet",
+      "reference_ast_sha256": "9e41941b15c6866e32d1e321d42034bc724317a6296dee7f2d610731e0348ae6"
+    },
+    {
+      "path": "backbone/shared/eval/eval_unified.py",
+      "function": "evaluate_grounding",
+      "reference_ast_sha256": "8bab27c952913e76dd5d0a2f3d8dfa1f24a705643449ac89a36b675efe0d9651"
+    },
+    {
+      "path": "backbone/shared/eval/eval_unified.py",
+      "function": "evaluate_scienceqa",
+      "reference_ast_sha256": "56665d99feb762f049f3344fb0cbbda28de77924d9ae488d76c991ee98e6d4e6"
+    },
+    {
+      "path": "backbone/shared/eval/eval_deepseek_r1.py",
+      "function": "eval_single",
+      "reference_ast_sha256": "0838890a766e4081a035cdfeabffd3aa709f77db6cfa75541282d039d1b2fe14"
+    }
+  ],
+  "notes": [
+    "The server directory named same contains historical TSST, not a SAME reproduction.",
+    "CoIN Instructions_Original_0.1 is a local directory label; published file hashes determine identity, not this suffix.",
+    "VQAv2 uses all 214354 rows in the published val.json; no random subset or paper-table count approximation is applied.",
+    "Author CoIN.py valid.json denotes the TextVQA validation input; the released file is val.json, paired with the official 10-answer TextVQA_0.5.1_val.json annotation.",
+    "Author UCIT.py CLEVR paths resolve to the released CLEVR-Math directory; task identity and file contents are unchanged.",
+    "Author UCIT.py Flickr30k test_coco_type.json resolves to the released val_coco_type_3000.json; its exact upstream Git blob is pinned.",
+    "Caption score is the mean of BLEU1-4, METEOR, ROUGE_L and CIDEr after multiplication by 100, not accuracy or CIDEr alone.",
+    "This manifest pins public author/data releases; the paper does not publish a per-experiment data hash manifest.",
+    "CoIN VizWiz val.json fixes the released .jpg.jpg image suffix to .jpg in all 4319 records. The complete ordered JSON after this sole transformation is SHA-256 locked; IDs, text, answers, order and all other fields are identical."
+  ],
+  "scientific_hash_algorithm": "canonical_ast_json_v1"
+}
